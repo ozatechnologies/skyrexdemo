@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" class="lenis lenis-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyrex India | Premium Architecture & Materials</title>
+    
+    <!-- Fonts: Editorial Serif + Minimal Sans Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* 
+         * DESIGN TOKENS (Strictly from Audit)
+         * Border Radius: 0px
+         * Shadows: None
+         * Colors: White, Black, Warm Gray, Accent
+         */
+        :root {
+            --bg: #ffffff;
+            --text: #050505;
+            --accent: #E5C100; /* Premium Architectural Yellow */
+            --gray: #f4f4f4;
+            --gray-dark: #1a1a1a;
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            
+            /* Massive Whitespace System */
+            --space-huge: 35vh;
+            --space-xl: 25vh;
+            --space-lg: 15vh;
+            
+            /* Fluid Typography System */
+            --text-display: clamp(8rem, 15vw, 20rem);
+            --text-h1: clamp(5rem, 10vw, 12rem);
+            --text-h2: clamp(3rem, 6vw, 7rem);
+            --text-h3: clamp(2rem, 4vw, 4rem);
+            --text-body: clamp(16px, 1.2vw, 20px);
+            --text-tiny: 11px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor implementation */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            border-radius: 0 !important;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 0 !important;
+        }
+
+        /* Lenis Smooth Scroll Setup */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        /* Custom Cursor */
+        .cursor-dot {
+            position: fixed;
+            top: 0; left: 0;
+            width: 6px; height: 6px;
+            background-color: var(--accent);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            width: 50px; height: 50px;
+            border: 1px solid rgba(5,5,5,0.2);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: transparent;
+            text-transform: uppercase;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        height 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        background-color 0.4s, border-color 0.4s;
+        }
+        .cursor-hover .cursor-outline {
+            width: 90px; height: 90px;
+            background-color: var(--text);
+            color: var(--bg);
+            border-color: transparent;
+        }
+        .cursor-hover-light .cursor-outline {
+            width: 90px; height: 90px;
+            background-color: var(--bg);
+            color: var(--text);
+            border-color: transparent;
+        }
+
+        /* The Interface Disappears - 4 Corner Navigation */
+        .ui-corner {
+            position: fixed;
+            z-index: 100;
+            font-size: var(--text-tiny);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            mix-blend-mode: difference;
+            color: white;
+            padding: 2.5vw;
+        }
+        .ui-top-left { top: 0; left: 0; }
+        .ui-top-right { top: 0; right: 0; }
+        .ui-bottom-left { 
+            bottom: 0; left: 0; 
+            writing-mode: vertical-rl; 
+            transform: rotate(180deg); 
+        }
+        .ui-bottom-right { 
+            bottom: 0; right: 0; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        .line-indicator { width: 40px; height: 1px; background-color: white; }
+
+        /* General Typography Utilities */
+        .serif-italic {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 300;
+        }
+        .label-tiny {
+            font-size: var(--text-tiny);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #888;
+            margin-bottom: 2vh;
+        }
+        .line-mask { overflow: hidden; }
+        .split-child { transform: translateY(110%); }
+
+        /* Section 1: Layered Cinematic Hero */
+        .hero {
+            position: relative;
+            width: 100vw;
+            height: 120vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--bg);
+        }
+        .hero-img-layer {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 55vw;
+            height: 80vh;
+            z-index: 2;
+            clip-path: inset(100% 0 0 0); /* GSAP Reveal */
+        }
+        .hero-text-layer {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: var(--text-display);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            line-height: 0.8;
+            letter-spacing: -0.04em;
+            white-space: nowrap;
+            z-index: 1; /* Behind image */
+            color: var(--gray);
+        }
+        .hero-text-front {
+            z-index: 3; /* In front of image */
+            color: var(--text);
+            mix-blend-mode: overlay;
+        }
+        .hero-floating-desc {
+            position: absolute;
+            right: 10vw;
+            bottom: 15vh;
+            width: 300px;
+            z-index: 4;
+            font-size: var(--text-body);
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Section 2: Massive Statement */
+        .statement-section {
+            padding: var(--space-huge) 5vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .statement-text {
+            font-size: var(--text-h2);
+            font-family: var(--font-serif);
+            line-height: 1.1;
+            max-width: 85%;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        /* Section 3: Content Swap (Pinned Layout) */
+        .content-swap-wrapper {
+            position: relative;
+            display: flex;
+            background: var(--text);
+            color: var(--bg);
+        }
+        .swap-left-pinned {
+            width: 50vw;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+        }
+        .swap-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            clip-path: inset(100% 0 0 0); /* Hidden by default */
+        }
+        .swap-img.active { clip-path: inset(0% 0 0 0); }
+        .swap-right-scroll {
+            width: 50vw;
+            display: flex;
+            flex-direction: column;
+        }
+        .swap-content-block {
+            height: 100vh; /* Force slow scroll */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10vw 0 5vw;
+        }
+        .swap-title {
+            font-size: var(--text-h1);
+            line-height: 0.9;
+            margin-bottom: 40px;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+        }
+        .swap-desc {
+            font-size: var(--text-body);
+            max-width: 450px;
+            color: #aaa;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Section 4: Full-Bleed Parallax */
+        .full-bleed-section {
+            position: relative;
+            width: 100vw;
+            height: 130vh;
+            overflow: hidden;
+            margin-top: var(--space-huge);
+        }
+        .full-bleed-img {
+            width: 100vw;
+            height: 160vh; /* Taller for parallax */
+            object-fit: cover;
+            transform: translateY(-15vh);
+        }
+
+        /* Section 5: Asymmetrical Composition (Tension) */
+        .asymmetrical-section {
+            padding: var(--space-huge) 0;
+            position: relative;
+            min-height: 150vh;
+        }
+        .asym-block-1 {
+            position: absolute;
+            left: 0; /* Touches edge */
+            top: 10vh;
+            width: 65vw;
+            height: 85vh;
+            overflow: hidden;
+        }
+        .asym-text-1 {
+            position: absolute;
+            right: 10vw;
+            top: 40vh;
+            width: 20vw;
+            z-index: 2;
+        }
+        .asym-block-2 {
+            position: absolute;
+            right: 0; /* Touches edge */
+            top: 70vh;
+            width: 45vw;
+            height: 65vh;
+            overflow: hidden;
+        }
+
+        /* Section 6: Horizontal Storytelling */
+        .horizontal-story-wrapper {
+            overflow: hidden;
+            background: var(--gray);
+            color: var(--text);
+        }
+        .horizontal-container {
+            display: flex;
+            width: 400vw; /* 4 projects */
+            height: 100vh;
+        }
+        .horizontal-panel {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10vw;
+        }
+        .h-panel-text { width: 35vw; }
+        .h-panel-img-wrap {
+            width: 45vw;
+            height: 70vh;
+            overflow: hidden;
+        }
+        .horizontal-title {
+            font-size: var(--text-h2);
+            font-family: var(--font-serif);
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+
+        /* Section 7: Stacked Cards (2026 Trend) */
+        .stacked-cards-section {
+            padding: var(--space-huge) 5vw;
+            position: relative;
+        }
+        .stack-card {
+            position: sticky;
+            top: 15vh;
+            width: 100%;
+            height: 75vh;
+            padding: 5vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 5vh;
+            background: var(--bg);
+            border-top: 1px solid rgba(0,0,0,0.1); /* Minimal separator, no borders/shadows */
+        }
+        .stack-card-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .stack-card:nth-child(2) { background: var(--gray); top: 18vh; }
+        .stack-card:nth-child(3) { background: var(--text); color: var(--bg); top: 21vh; }
+
+        /* Section 8: Progressive Image Zoom + Marquee */
+        .zoom-marquee-section {
+            position: relative;
+            width: 100vw;
+            height: 150vh;
+            overflow: hidden;
+            background: var(--bg);
+        }
+        .zoom-img-container {
+            position: sticky;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .progressive-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transform: scale(1); /* GSAP will animate */
+        }
+        .marquee-overlay {
+            position: absolute;
+            top: 50%; left: 0;
+            transform: translateY(-50%);
+            width: 100vw;
+            z-index: 2;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            color: white;
+            display: flex;
+            white-space: nowrap;
+        }
+        .marquee-text {
+            font-size: var(--text-display);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            text-transform: uppercase;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-text span { margin-right: 10vw; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Section 9: Large Typography Footer */
+        .footer {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 5vw;
+            background: var(--text);
+            color: var(--bg);
+        }
+        .footer-cta-text {
+            font-size: clamp(6rem, 16vw, 24rem);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            line-height: 0.75;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: var(--bg);
+            transition: color 0.5s ease;
+        }
+        .footer-cta-text:hover { color: var(--accent); }
+        .footer-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 10vh;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- The Disappearing UI -->
+    <div class="ui-corner ui-top-left">SKYREX.</div>
+    <div class="ui-corner ui-top-right hover-target" data-cursor="MENU">Menu</div>
+    <div class="ui-corner ui-bottom-left">EST. 2026 // INDIA</div>
+    <div class="ui-corner ui-bottom-right">
+        <div class="line-indicator"></div> SCROLL
+    </div>
+
+    <!-- 1. Layered Cinematic Hero -->
+    <section class="hero">
+        <div class="hero-text-layer line-mask">
+            <div class="split-child">MANUFACTURING</div>
+        </div>
+        
+        <div class="hero-img-layer hover-target" data-cursor="VIEW">
+            <img class="scale-reveal" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2940&auto=format&fit=crop" alt="Premium Architecture">
+        </div>
+        
+        <div class="hero-text-layer hero-text-front line-mask">
+            <div class="split-child">EXCELLENCE</div>
+        </div>
+
+        <div class="hero-floating-desc line-mask">
+            <div class="split-child">
+                Redefining surfaces through precision manufacturing. Terracotta, Jaali, and Architectural Ceramics engineered in Morbi, Gujarat.
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Massive Statement -->
+    <section class="statement-section">
+        <h2 class="statement-text">
+            <div class="line-mask"><div class="split-child">We strip away the excess.</div></div>
+            <div class="line-mask"><div class="split-child">Leaving only <span class="serif-italic" style="color:var(--accent)">form, light</span>,</div></div>
+            <div class="line-mask"><div class="split-child">and engineered permanence.</div></div>
+        </h2>
+    </section>
+
+    <!-- 3. Content Swap (Pinned Material Layout) -->
+    <section class="content-swap-wrapper">
+        <div class="swap-left-pinned">
+            <div class="swap-img active" id="mat-1">
+                <img src="https://images.unsplash.com/photo-1600607688069-ce4d0b16f194?q=80&w=2940&auto=format&fit=crop" alt="Jaali">
+            </div>
+            <div class="swap-img" id="mat-2">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2939&auto=format&fit=crop" alt="Terracotta">
+            </div>
+            <div class="swap-img" id="mat-3">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2940&auto=format&fit=crop" alt="Sanitaryware">
+            </div>
+            <div class="swap-img" id="mat-4">
+                <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=2940&auto=format&fit=crop" alt="Tiles">
+            </div>
+        </div>
+
+        <div class="swap-right-scroll">
+            <div class="swap-content-block" data-target="#mat-1">
+                <div class="label-tiny line-mask"><div class="split-child">01 // Light Control</div></div>
+                <h3 class="swap-title line-mask"><div class="split-child">Modern <span class="serif-italic" style="text-transform:none;">Jaali</span></div></h3>
+                <p class="swap-desc line-mask"><div class="split-child">Architectural screens that choreograph shadow and breeze. Monolithic structures broken by mathematical porosity.</div></p>
+            </div>
+            <div class="swap-content-block" data-target="#mat-2">
+                <div class="label-tiny line-mask"><div class="split-child">02 // Earth & Fire</div></div>
+                <h3 class="swap-title line-mask"><div class="split-child">Terra <span class="serif-italic" style="text-transform:none;">Cotta</span></div></h3>
+                <p class="swap-desc line-mask"><div class="split-child">Traditional roofing reimagined for contemporary geometry. High thermal mass, naturally breathable, aesthetically profound.</div></p>
+            </div>
+            <div class="swap-content-block" data-target="#mat-3">
+                <div class="label-tiny line-mask"><div class="split-child">03 // Purity</div></div>
+                <h3 class="swap-title line-mask"><div class="split-child">Sanitary <span class="serif-italic" style="text-transform:none;">Ware</span></div></h3>
+                <p class="swap-desc line-mask"><div class="split-child">Sculptural utility. Fluid lines cast in high-density ceramic, providing a monolithic, seamless bathroom experience.</div></p>
+            </div>
+            <div class="swap-content-block" data-target="#mat-4">
+                <div class="label-tiny line-mask"><div class="split-child">04 // Foundation</div></div>
+                <h3 class="swap-title line-mask"><div class="split-child">Format <span class="serif-italic" style="text-transform:none;">Tiles</span></div></h3>
+                <p class="swap-desc line-mask"><div class="split-child">Large scale continuous surfaces. Rectified edges ensuring zero-joint visual continuity across vast architectural spans.</div></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Full Bleed Image Section -->
+    <section class="full-bleed-section hover-target" data-cursor="DISCOVER">
+        <img class="full-bleed-img parallax-target" src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2893&auto=format&fit=crop" alt="Architecture Detail">
+    </section>
+
+    <!-- 5. Asymmetrical Composition -->
+    <section class="asymmetrical-section">
+        <div class="asym-block-1 clip-reveal hover-target" data-cursor="EXPLORE">
+            <img class="parallax-target" src="https://images.unsplash.com/photo-1600573472550-80905ca101d7?q=80&w=2940&auto=format&fit=crop" alt="Project Detail Left">
+        </div>
+        
+        <div class="asym-text-1">
+            <div class="label-tiny">The Philosophy</div>
+            <h3 class="serif-italic" style="font-size: var(--text-h3); margin-bottom: 20px;">Tension in Design</h3>
+            <p style="font-size: var(--text-body); font-weight: 300;">
+                Our materials are not meant to blend in. They establish boundaries, define volumes, and dictate the emotional resonance of a space.
+            </p>
+        </div>
+
+        <div class="asym-block-2 clip-reveal hover-target" data-cursor="EXPLORE">
+            <img class="parallax-target" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2874&auto=format&fit=crop" alt="Project Detail Right">
+        </div>
+    </section>
+
+    <!-- 6. Horizontal Storytelling (Projects) -->
+    <section class="horizontal-story-wrapper hover-target" data-cursor="DRAG">
+        <div class="horizontal-container">
+            <div class="horizontal-panel">
+                <div class="h-panel-text">
+                    <div class="label-tiny">Project Alpha</div>
+                    <h2 class="horizontal-title">The Minimalist Villa</h2>
+                    <p style="font-size: var(--text-body); font-weight: 300;">Featuring our signature large-format tiles and monolithic sanitaryware installations.</p>
+                </div>
+                <div class="h-panel-img-wrap"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2940&auto=format&fit=crop" alt="Villa"></div>
+            </div>
+            <div class="horizontal-panel">
+                <div class="h-panel-text">
+                    <div class="label-tiny">Project Beta</div>
+                    <h2 class="horizontal-title">Terracotta Pavilion</h2>
+                    <p style="font-size: var(--text-body); font-weight: 300;">A masterclass in earth tones. Utilizing traditional clay roofing in modern forms.</p>
+                </div>
+                <div class="h-panel-img-wrap"><img src="https://images.unsplash.com/photo-1600573472550-80905ca101d7?q=80&w=2940&auto=format&fit=crop" alt="Pavilion"></div>
+            </div>
+            <div class="horizontal-panel">
+                <div class="h-panel-text">
+                    <div class="label-tiny">Project Gamma</div>
+                    <h2 class="horizontal-title">Urban Oasis</h2>
+                    <p style="font-size: var(--text-body); font-weight: 300;">Seamless indoor-outdoor transitions powered by high-durability tile collections.</p>
+                </div>
+                <div class="h-panel-img-wrap"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2874&auto=format&fit=crop" alt="Oasis"></div>
+            </div>
+            <div class="horizontal-panel">
+                <div class="h-panel-text">
+                    <div class="label-tiny">View All</div>
+                    <h2 class="horizontal-title" style="text-decoration: underline;">Project Archive</h2>
+                </div>
+                <div class="h-panel-img-wrap"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=2940&auto=format&fit=crop" alt="Archive"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Stacked Cards -->
+    <section class="stacked-cards-section">
+        <div class="label-tiny" style="margin-bottom: 10vh; text-align: center;">The Skyrex Advantage</div>
+        
+        <div class="stack-card">
+            <h2 class="serif-italic" style="font-size: var(--text-h2);">Unmatched Durability</h2>
+            <div class="stack-card-inner">
+                <div class="label-tiny">01</div>
+                <p style="font-size: var(--text-body); max-width: 400px; font-weight:300;">Engineered in Morbi using cutting-edge kilns to ensure every tile and terracotta piece withstands decades of environmental stress.</p>
+            </div>
+        </div>
+        
+        <div class="stack-card hover-target-light" data-cursor="READ">
+            <h2 class="serif-italic" style="font-size: var(--text-h2);">Timeless Aesthetics</h2>
+            <div class="stack-card-inner">
+                <div class="label-tiny">02</div>
+                <p style="font-size: var(--text-body); max-width: 400px; font-weight:300;">Moving beyond trends. Our minimalist designs provide a silent, powerful foundation for high-end architectural projects.</p>
+            </div>
+        </div>
+        
+        <div class="stack-card hover-target-light" data-cursor="READ">
+            <h2 class="serif-italic" style="font-size: var(--text-h2);">Crafted Precision</h2>
+            <div class="stack-card-inner">
+                <div class="label-tiny" style="color:#666;">03</div>
+                <p style="font-size: var(--text-body); max-width: 400px; font-weight:300; color:#aaa;">Zero tolerance for error. From the edge rectification of our large-format tiles to the glaze of our sanitaryware, perfection is our baseline.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Progressive Zoom + Infinite Marquee -->
+    <section class="zoom-marquee-section">
+        <div class="zoom-img-container">
+            <img class="progressive-img" src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=2940&auto=format&fit=crop" alt="Texture Detail">
+        </div>
+        <div class="marquee-overlay">
+            <div class="marquee-text">
+                <span>SKYREX INDIA</span>
+                <span>ARCHITECTURAL MATERIALS</span>
+                <span>MORBI GUJARAT</span>
+                <span>SKYREX INDIA</span>
+                <span>ARCHITECTURAL MATERIALS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Large Typography Footer -->
+    <footer class="footer hover-target-light" data-cursor="CONTACT">
+        <div class="footer-details">
+            <div style="max-width: 300px;">
+                <div class="label-tiny" style="color: #666;">Inquiries</div>
+                <p style="font-size: var(--text-body); font-weight: 300; color: #aaa;">Let's discuss the materiality of your next architectural endeavor.</p>
+            </div>
+            <div>
+                <a href="#" style="color: var(--bg); text-decoration: none; font-size: var(--text-body); border-bottom: 1px solid var(--bg); padding-bottom:5px;">info@skyrexindia.com</a>
+            </div>
+        </div>
+        <h1 class="footer-cta-text">INITIATE</h1>
+    </footer>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // 1. Lenis Smooth Scroll Setup (Very Smooth, Cinematic Feel)
+        const lenis = new Lenis({
+            duration: 1.8,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Sync GSAP with Lenis
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+        gsap.ticker.lagSmoothing(0);
+
+        // 2. Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.5, ease: "power2.out" });
+        });
+
+        // Cursor Hover Effects mapping data-cursor text
+        document.querySelectorAll('.hover-target').forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hover');
+                cursorOutline.innerText = target.getAttribute('data-cursor') || "";
+            });
+            target.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-hover');
+                cursorOutline.innerText = "";
+            });
+        });
+        
+        // For dark backgrounds, invert cursor color
+        document.querySelectorAll('.hover-target-light').forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hover-light');
+                cursorOutline.innerText = target.getAttribute('data-cursor') || "";
+            });
+            target.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-hover-light');
+                cursorOutline.innerText = "";
+            });
+        });
+
+        // 3. Initial Hero Choreography
+        const tlLoad = gsap.timeline();
+        
+        tlLoad.to('.hero-img-layer', {
+            clipPath: 'inset(0% 0 0 0)',
+            duration: 2,
+            ease: 'power4.inOut',
+            delay: 0.2
+        })
+        .from('.scale-reveal', {
+            scale: 1.2,
+            duration: 2,
+            ease: 'power3.out'
+        }, "-=1.5")
+        .to('.hero-text-layer .split-child', {
+            y: '0%',
+            duration: 1.5,
+            ease: 'power4.out'
+        }, "-=1.5")
+        .to('.hero-floating-desc .split-child', {
+            y: '0%',
+            duration: 1.2,
+            ease: 'power3.out'
+        }, "-=1");
+
+        // 4. Scroll Typography Reveals
+        const splitTextElements = document.querySelectorAll('.statement-text .split-child, .swap-title .split-child, .swap-desc .split-child, .label-tiny .split-child');
+        
+        splitTextElements.forEach(el => {
+            gsap.to(el, {
+                y: '0%',
+                duration: 1.2,
+                ease: 'power4.out',
+                scrollTrigger: {
+                    trigger: el.closest('.line-mask'),
+                    start: 'top 85%',
+                }
+            });
+        });
+
+        // 5. The Content Swap Sequence (Pinned Section)
+        const contentBlocks = document.querySelectorAll('.swap-content-block');
+        
+        contentBlocks.forEach((block, index) => {
+            if (index === 0) return; // Skip first, it's already visible
+
+            const targetSelector = block.getAttribute('data-target');
+            const targetImg = document.querySelector(targetSelector);
+
+            ScrollTrigger.create({
+                trigger: block,
+                start: 'top 50%',
+                end: 'bottom 50%',
+                onEnter: () => {
+                    gsap.fromTo(targetImg, 
+                        { clipPath: 'inset(100% 0 0 0)', zIndex: index + 1 },
+                        { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power3.inOut' }
+                    );
+                },
+                onLeaveBack: () => {
+                    gsap.to(targetImg, { 
+                        clipPath: 'inset(100% 0 0 0)', 
+                        duration: 1, 
+                        ease: 'power3.inOut' 
+                    });
+                }
+            });
+        });
+
+        // 6. Generic Clip Path Image Reveals
+        document.querySelectorAll('.clip-reveal').forEach(wrap => {
+            gsap.set(wrap, { clipPath: 'inset(0% 100% 0% 0%)' }); // Left to right reveal
+            
+            gsap.to(wrap, {
+                clipPath: 'inset(0% 0% 0% 0%)',
+                duration: 1.8,
+                ease: 'power4.inOut',
+                scrollTrigger: {
+                    trigger: wrap,
+                    start: 'top 80%'
+                }
+            });
+        });
+
+        // 7. Slow Parallax Elements
+        document.querySelectorAll('.parallax-target').forEach(img => {
+            gsap.to(img, {
+                yPercent: 20, // Moves down slightly as user scrolls down
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: img.parentElement,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
+        // 8. Horizontal Storytelling Pin
+        const horizontalWrapper = document.querySelector('.horizontal-story-wrapper');
+        const horizontalContainer = document.querySelector('.horizontal-container');
+
+        gsap.to(horizontalContainer, {
+            xPercent: -75, // Move left 3 out of 4 panels
+            ease: 'none',
+            scrollTrigger: {
+                trigger: horizontalWrapper,
+                pin: true,
+                scrub: 1,
+                end: () => "+=" + horizontalContainer.offsetWidth
+            }
+        });
+
+        // 9. Progressive Image Zoom
+        gsap.to('.progressive-img', {
+            scale: 1.5,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.zoom-marquee-section',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+    </script>
+</body>
+</html>
