@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyrex India | The Architect's Choice</title>
+    
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <style>
+        /* CSS Tokens & Reset */
+        :root {
+            --bg: #ffffff;
+            --text: #050505;
+            --accent: #FFD700; /* Skyrex Yellow */
+            --gray: #f2f2f2;
+            
+            --font-sans: 'Poppins', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            
+            --space-xl: clamp(120px, 15vw, 240px);
+            --space-lg: clamp(80px, 10vw, 160px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Lenis Smooth Scroll */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        /* Typography System */
+        .hero-title {
+            font-family: var(--font-sans);
+            font-size: clamp(6rem, 15vw, 18rem);
+            font-weight: 500;
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+
+        .hero-serif {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 300;
+            color: var(--accent);
+        }
+
+        .heading-lg {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 7vw, 7rem);
+            line-height: 1.1;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .label::before {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background-color: var(--accent);
+        }
+
+        .body-copy {
+            font-size: clamp(16px, 1.5vw, 22px);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Layout Systems */
+        .container {
+            width: 100%;
+            padding: 0 5vw;
+        }
+
+        .spacer-xl { height: var(--space-xl); }
+        .spacer-lg { height: var(--space-lg); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2vw 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+            color: #fff;
+        }
+
+        .logo { font-size: 20px; font-weight: 500; letter-spacing: 0.05em; }
+        .logo span { color: var(--accent); }
+
+        /* 1. Wide Cinematic Hero */
+        .hero {
+            height: 120vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-img-wrap {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 65vw;
+            height: 75vh;
+            overflow: hidden;
+            clip-path: inset(100% 0 0 0); /* For GSAP reveal */
+        }
+
+        .hero-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.15); /* For GSAP scale reveal */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            mix-blend-mode: difference;
+            color: #fff;
+        }
+
+        /* 2. Text Mask Split (Utility for GSAP) */
+        .line { overflow: hidden; padding-bottom: 5px; }
+
+        /* 3. Pinned Material Showcase & Editorial Split */
+        .pinned-materials {
+            display: flex;
+            position: relative;
+        }
+
+        .pinned-left {
+            width: 40%;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 5vw;
+        }
+
+        .pinned-right {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 20vh;
+            padding: 20vh 0;
+        }
+
+        .material-item {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .material-img-wrap {
+            width: 100%;
+            height: 80vh;
+            overflow: hidden;
+            clip-path: inset(100% 0 0 0); /* Clip path image reveal */
+        }
+
+        .material-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+        }
+
+        /* 4. Progressive Image Zoom */
+        .progressive-zoom-section {
+            width: 100vw;
+            height: 150vh; /* Extra height for scroll space */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zoom-img-container {
+            width: 100%;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+        }
+
+        .zoom-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1); /* GSAP will animate this up to 1.5 */
+        }
+
+        .zoom-overlay-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* 5. Horizontal Projects Section */
+        .horizontal-scroll {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--text);
+            color: var(--bg);
+        }
+
+        .horizontal-container {
+            display: flex;
+            width: 300vw; /* 3 panels */
+            height: 100%;
+        }
+
+        .h-panel {
+            width: 100vw;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 5vw;
+            position: relative;
+        }
+
+        .h-panel-img {
+            width: 55vw;
+            height: 70vh;
+            object-fit: cover;
+            margin-left: auto;
+        }
+
+        .h-panel-content {
+            position: absolute;
+            left: 5vw;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40vw;
+            z-index: 2;
+        }
+
+        /* 6. Stacked Cards Layout */
+        .stacked-cards-section {
+            padding: 10vh 5vw;
+            background: var(--gray);
+            position: relative;
+        }
+
+        .stack-card {
+            height: 80vh;
+            width: 100%;
+            position: sticky;
+            top: 10vh;
+            padding: 5vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 5vh;
+            background: var(--bg);
+            /* NO borders, NO shadows per audit rules. Just pure flat geometry. */
+        }
+
+        .stack-card:nth-child(2) { background: var(--text); color: var(--bg); top: 12vh; }
+        .stack-card:nth-child(3) { background: var(--accent); color: var(--text); top: 14vh; }
+
+        /* 7. Infinite Logo Marquee */
+        .marquee-section {
+            width: 100%;
+            padding: 4vw 0;
+            background: var(--text);
+            color: var(--accent);
+            overflow: hidden;
+            display: flex;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: flex;
+            font-family: var(--font-sans);
+            font-size: clamp(2rem, 4vw, 4rem);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-content span {
+            margin-right: 50px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 8. Large Typography CTA Footer */
+        .footer {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cta-text {
+            font-size: clamp(4rem, 12vw, 15rem);
+            font-family: var(--font-sans);
+            font-weight: 600;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            transition: color 0.4s ease;
+        }
+
+        .cta-text:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SKYREX<span>.</span></div>
+        <div class="label" style="color: white;">Morbi, Gujarat</div>
+    </nav>
+
+    <!-- 1. Wide Cinematic Hero -->
+    <section class="hero container">
+        <div class="hero-content">
+            <div class="label split-text">Manufacturing Excellence</div>
+            <h1 class="hero-title split-text">SKY<span class="hero-serif">REX</span></h1>
+            <p class="body-copy split-text" style="max-width: 400px; margin-top: 2vw;">
+                Elevating spaces with premium tiles, sanitaryware, terracotta, and architectural jaali.
+            </p>
+        </div>
+        <div class="hero-img-wrap">
+            <img class="scale-reveal-img" src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2940&auto=format&fit=crop" alt="Premium Modern Architecture">
+        </div>
+    </section>
+
+    <div class="spacer-xl"></div>
+
+    <!-- 2. Statement & Progressive Image Zoom -->
+    <section class="container">
+        <h2 class="heading-lg split-text" style="max-width: 80%;">
+            We do not just cover spaces. We architect atmospheres using light, shadow, and earth.
+        </h2>
+    </section>
+
+    <div class="spacer-lg"></div>
+
+    <!-- Progressive Zoom Section -->
+    <section class="progressive-zoom-section">
+        <div class="zoom-img-container">
+            <img class="zoom-target" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2940&auto=format&fit=crop" alt="Detail Shot">
+            <div class="zoom-overlay-text">
+                <div class="label split-text" style="justify-content: center; color: white;">Precision</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="spacer-xl"></div>
+
+    <!-- 3. Pinned Material Showcase & Clip Path Reveals -->
+    <section class="pinned-materials container">
+        <div class="pinned-left">
+            <div class="label split-text">Our Core</div>
+            <h2 class="heading-lg split-text" style="margin-top: 20px;">The Material<br>Showcase</h2>
+            <p class="body-copy split-text" style="margin-top: 30px; max-width: 80%;">
+                Sourced from the ceramic capital of India, engineered for global architectural standards.
+            </p>
+        </div>
+        
+        <div class="pinned-right">
+            <!-- Material 1 -->
+            <div class="material-item">
+                <div class="material-img-wrap clip-reveal">
+                    <img class="parallax-img" src="https://images.unsplash.com/photo-1600607688069-ce4d0b16f194?q=80&w=2940&auto=format&fit=crop" alt="Architectural Jaali">
+                </div>
+                <h3 class="heading-lg" style="font-size: 3rem;">01. Modern Jaali</h3>
+            </div>
+            
+            <!-- Material 2 -->
+            <div class="material-item">
+                <div class="material-img-wrap clip-reveal">
+                    <img class="parallax-img" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2939&auto=format&fit=crop" alt="Terracotta Roofing">
+                </div>
+                <h3 class="heading-lg" style="font-size: 3rem;">02. Terracotta Roofing</h3>
+            </div>
+
+            <!-- Material 3 -->
+            <div class="material-item">
+                <div class="material-img-wrap clip-reveal">
+                    <img class="parallax-img" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2940&auto=format&fit=crop" alt="Premium Sanitaryware">
+                </div>
+                <h3 class="heading-lg" style="font-size: 3rem;">03. Sanitaryware</h3>
+            </div>
+
+            <!-- Material 4 -->
+            <div class="material-item">
+                <div class="material-img-wrap clip-reveal">
+                    <img class="parallax-img" src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=2940&auto=format&fit=crop" alt="Large Format Tiles">
+                </div>
+                <h3 class="heading-lg" style="font-size: 3rem;">04. Architectural Tiles</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Stacked Cards Layout -->
+    <section class="stacked-cards-section">
+        <div class="container" style="max-width: 1200px; margin: 0 auto;">
+            <div class="label" style="margin-bottom: 5vh;">The Skyrex Advantage</div>
+            
+            <div class="stack-card">
+                <h2 class="heading-lg">Unmatched Durability</h2>
+                <p class="body-copy">Engineered in Morbi using cutting-edge kilns to ensure every tile and terracotta piece withstands decades of environmental stress without fading.</p>
+            </div>
+            
+            <div class="stack-card">
+                <h2 class="heading-lg">Timeless Aesthetics</h2>
+                <p class="body-copy">Moving beyond trends. Our minimalist designs in jaali and sanitaryware provide a silent, powerful foundation for any high-end architectural project.</p>
+            </div>
+            
+            <div class="stack-card">
+                <h2 class="heading-lg">Crafted Precision</h2>
+                <p class="body-copy">Zero tolerance for error. From the edge rectification of our large-format tiles to the glaze of our sanitaryware, perfection is our baseline.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Horizontal Projects Section -->
+    <section class="horizontal-scroll">
+        <div class="horizontal-container">
+            <!-- Project 1 -->
+            <div class="h-panel">
+                <div class="h-panel-content">
+                    <div class="label" style="color:var(--accent);">Case Study</div>
+                    <h2 class="heading-lg" style="color:var(--bg); margin: 20px 0;">The Earth Pavilion</h2>
+                    <p class="body-copy" style="color:#aaa;">Extensive use of our Terracotta Roofing and Jaali screens to create a naturally cooled, breathable structure.</p>
+                </div>
+                <img class="h-panel-img" src="https://images.unsplash.com/photo-1600573472550-80905ca101d7?q=80&w=2940&auto=format&fit=crop" alt="Project 1">
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="h-panel">
+                <div class="h-panel-content">
+                    <div class="label" style="color:var(--accent);">Case Study</div>
+                    <h2 class="heading-lg" style="color:var(--bg); margin: 20px 0;">Monolith Villa</h2>
+                    <p class="body-copy" style="color:#aaa;">Featuring seamless indoor-to-outdoor transitions using our large-format matte ceramic tiles.</p>
+                </div>
+                <img class="h-panel-img" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2874&auto=format&fit=crop" alt="Project 2">
+            </div>
+
+            <!-- Project 3 -->
+            <div class="h-panel">
+                <div class="h-panel-content">
+                    <div class="label" style="color:var(--accent);">Case Study</div>
+                    <h2 class="heading-lg" style="color:var(--bg); margin: 20px 0;">Aura Residences</h2>
+                    <p class="body-copy" style="color:#aaa;">Luxury sanitaryware integrations defining the modern, minimalist bathroom experience.</p>
+                </div>
+                <img class="h-panel-img" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=2940&auto=format&fit=crop" alt="Project 3">
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Infinite Logo/Text Marquee -->
+    <section class="marquee-section">
+        <div class="marquee-content">
+            <!-- Duplicated for infinite loop effect -->
+            <span>ARCHITECTURAL TILES</span> <span>—</span>
+            <span>MODERN SANITARYWARE</span> <span>—</span>
+            <span>TERRACOTTA ROOFING</span> <span>—</span>
+            <span>PREMIUM JAALI</span> <span>—</span>
+            <span>ARCHITECTURAL TILES</span> <span>—</span>
+            <span>MODERN SANITARYWARE</span> <span>—</span>
+            <span>TERRACOTTA ROOFING</span> <span>—</span>
+            <span>PREMIUM JAALI</span> <span>—</span>
+        </div>
+    </section>
+
+    <!-- 7. Large Typography CTA Footer -->
+    <footer class="footer container">
+        <div class="label" style="margin-bottom: 2vw;">Start Your Project</div>
+        <h1 class="cta-text">REACH OUT</h1>
+        <p class="body-copy" style="margin-top: 4vw; max-width: 500px;">
+            Based in Morbi, delivering globally. Let's build something enduring together.
+            <br><br>
+            <a href="#" style="color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 5px; font-weight: 500;">info@skyrexindia.com</a>
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+
+    <script>
+        // 1. Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Connect GSAP ScrollTrigger to Lenis
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+        gsap.ticker.lagSmoothing(0);
+
+        // 2. Text Mask Reveals (SplitType)
+        const splitTexts = new SplitType('.split-text', { types: 'lines, words' });
+        
+        // Wrap lines for the mask effect
+        document.querySelectorAll('.line').forEach(line => {
+            const wrapper = document.createElement('div');
+            wrapper.style.overflow = 'hidden';
+            wrapper.style.paddingBottom = '10px';
+            line.parentNode.insertBefore(wrapper, line);
+            wrapper.appendChild(line);
+        });
+
+        // Hero Load Animation
+        const tlLoad = gsap.timeline();
+        tlLoad.from('.hero .word', {
+            y: '120%',
+            duration: 1.2,
+            stagger: 0.05,
+            ease: 'power4.out',
+            delay: 0.2
+        })
+        .fromTo('.hero-img-wrap', 
+            { clipPath: 'inset(100% 0% 0% 0%)' },
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power3.inOut' },
+            '-=0.8'
+        )
+        .to('.scale-reveal-img', { scale: 1, duration: 2, ease: 'power3.out' }, '-=1.5');
+
+        // Scroll Text Reveals
+        document.querySelectorAll('.container h2.split-text, .container p.split-text, .pinned-left .split-text').forEach(block => {
+            gsap.from(block.querySelectorAll('.word'), {
+                scrollTrigger: {
+                    trigger: block,
+                    start: 'top 85%',
+                },
+                y: '120%',
+                duration: 1,
+                stagger: 0.02,
+                ease: 'power3.out'
+            });
+        });
+
+        // 3. Progressive Image Zoom
+        gsap.to('.zoom-target', {
+            scale: 1.4,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.progressive-zoom-section',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        // 4. Clip Path Image Reveals (Pinned Materials)
+        const clipReveals = document.querySelectorAll('.clip-reveal');
+        clipReveals.forEach(wrap => {
+            gsap.fromTo(wrap, 
+                { clipPath: 'inset(100% 0% 0% 0%)' },
+                {
+                    clipPath: 'inset(0% 0% 0% 0%)',
+                    duration: 1.5,
+                    ease: 'power3.inOut',
+                    scrollTrigger: {
+                        trigger: wrap,
+                        start: 'top 75%',
+                    }
+                }
+            );
+
+            // Subtle parallax inside the revealed image
+            const img = wrap.querySelector('.parallax-img');
+            gsap.to(img, {
+                yPercent: 10,
+                scale: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: wrap,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
+        // 5. Horizontal Scroll Projects
+        const horizontalSection = document.querySelector('.horizontal-scroll');
+        const horizontalContainer = document.querySelector('.horizontal-container');
+
+        gsap.to(horizontalContainer, {
+            xPercent: -66.66, // Move to show 3 panels
+            ease: 'none',
+            scrollTrigger: {
+                trigger: horizontalSection,
+                pin: true,
+                scrub: 1,
+                end: () => "+=" + horizontalContainer.offsetWidth
+            }
+        });
+
+    </script>
+</body>
+</html>
